@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>TripGo Mobile</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="design-switcher" aria-label="Design version switcher">
+    <button class="design-chip is-active" type="button" data-design-version="concept-a">3-up A</button>
+    <button class="design-chip" type="button" data-design-version="concept-b">3-up B</button>
+    <button class="design-chip" type="button" data-design-version="final">Final 1-up</button>
+  </div>
+
+  <div class="browser-stage">
+    <aside class="info-rail info-rail-left" id="infoRailLeft" aria-label="Feature guide"></aside>
+
+    <div class="device-shell">
+      <div class="app-frame">
+        <main class="app-main">
+          <section class="screen is-active" data-screen="home" id="screenHome">
+            <header class="hero-panel" id="homeHero">
+              <div class="hero-topline">
+                <label class="language-select-wrap" for="languageSelect">
+                  <select id="languageSelect" class="language-select" aria-label="Language">
+                    <option value="en">English</option>
+                    <option value="zh">中文</option>
+                  </select>
+                </label>
+                <span class="hero-day" id="todayLabel"></span>
+              </div>
+              <h1 id="homeTitle">Home</h1>
+              <p id="homeSubtitle">Search destinations, browse ideas, and save the places you want before you plan the trip.</p>
+              <label class="search-shell" for="searchInput">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 21l-4.2-4.2m1.2-5.3a6.5 6.5 0 1 1-13 0a6.5 6.5 0 0 1 13 0Z"></path>
+                </svg>
+                <input id="searchInput" type="search" placeholder="Search cities, styles, or attractions">
+              </label>
+            </header>
+
+            <section class="metric-strip" aria-label="Overview" id="metricStrip">
+              <article>
+                <span id="metricSeasonalLabel">Seasonal Picks</span>
+                <strong id="destinationCount">0</strong>
+              </article>
+              <article>
+                <span id="metricSavedLabel">Saved</span>
+                <strong id="savedCount">0</strong>
+              </article>
+              <article>
+                <span id="metricPlansLabel">Plans</span>
+                <strong id="planCount">0</strong>
+              </article>
+            </section>
+
+            <section class="content-section" id="homeBrowseSection">
+              <div class="section-head">
+                <h2 id="browseTitle">Destination Browsing</h2>
+                <span class="section-note" id="resultCount">0 results</span>
+              </div>
+              <div class="filter-row" id="filterRow"></div>
+            </section>
+
+            <section class="content-section" id="destinationList"></section>
+          </section>
+
+          <section class="screen" data-screen="trips" id="screenTrips">
+          <header class="page-header" id="tripsHeader">
+            <div>
+              <h1 id="tripsTitle">Trips</h1>
+              <p id="tripsSubtitle">Create your travel plan and arrange activities by date and time.</p>
+            </div>
+          </header>
+
+          <section class="content-section" id="tripCreateSection">
+            <div class="section-head">
+              <h2 id="createPlanTitle">Create Plan</h2>
+              <span class="section-note" id="nextTripLabel">No trip yet</span>
+            </div>
+            <form id="planForm" class="stack-form">
+              <label>
+                <span id="planDestinationLabel">Destination</span>
+                <select id="planDestination" required></select>
+              </label>
+              <div class="field-pair">
+                <label>
+                  <span id="planDateLabel">Date</span>
+                  <input id="planDate" type="date" required>
+                </label>
+                <label>
+                  <span id="planTimeLabel">Time</span>
+                  <input id="planTime" type="time" required>
+                </label>
+              </div>
+              <label>
+                <span id="planActivityLabel">Activity</span>
+                <input id="planActivity" type="text" placeholder="e.g. Sunset dinner by the beach" required>
+              </label>
+              <label>
+                <span id="planNoteLabel">Notes</span>
+                <textarea id="planNote" placeholder="Transport, booking number, travel companions"></textarea>
+              </label>
+              <div class="button-row">
+                <button class="primary-button" id="addPlanButton" type="submit">Add to Trip</button>
+                <button class="ghost-button" id="smartPlanButton" type="button">Add Suggested Plan</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="content-section" id="tripItinerarySection">
+            <div class="section-head">
+              <h2 id="itineraryTitle">My Itinerary</h2>
+              <span class="section-note" id="itineraryNote">Sorted by time</span>
+            </div>
+            <div id="itineraryList" class="list-stack"></div>
+          </section>
+          </section>
+
+          <section class="screen" data-screen="notifications" id="screenNotifications">
+          <header class="page-header" id="notificationsHeader">
+            <div>
+              <h1 id="notificationsTitle">Notifications</h1>
+              <p id="notificationsSubtitle">Reminders, saved updates, and itinerary events all show up here.</p>
+            </div>
+          </header>
+
+          <section class="content-section" id="notificationCreateSection">
+            <div class="section-head">
+              <h2 id="createReminderTitle">Create Reminder</h2>
+              <span class="section-note" id="notificationCount">0 items</span>
+            </div>
+            <form id="notificationForm" class="stack-form">
+              <label>
+                <span id="notifyTitleLabel">Reminder Title</span>
+                <input id="notifyTitle" type="text" placeholder="e.g. Confirm hotel check-in" required>
+              </label>
+              <div class="field-pair">
+                <label>
+                  <span id="notifyDateLabel">Date</span>
+                  <input id="notifyDate" type="date" required>
+                </label>
+                <label>
+                  <span id="notifyTimeLabel">Time</span>
+                  <input id="notifyTime" type="time" required>
+                </label>
+              </div>
+              <label>
+                <span id="notifyTypeLabel">Reminder Type</span>
+                <select id="notifyType">
+                  <option id="notifyTypePrep" value="prep">Departure Prep</option>
+                  <option id="notifyTypeBooking" value="booking">Booking Check</option>
+                  <option id="notifyTypeItinerary" value="itinerary">Itinerary Event</option>
+                  <option id="notifyTypeBudget" value="budget">Budget Review</option>
+                </select>
+              </label>
+              <div class="button-row">
+                <button class="primary-button" id="addReminderButton" type="submit">Add Reminder</button>
+                <button class="ghost-button" id="seedNoticeButton" type="button">Generate Sample</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="content-section" id="notificationCenterSection">
+            <div class="section-head">
+              <h2 id="notificationCenterTitle">Notification Center</h2>
+              <span class="section-note" id="notificationCenterNote">Latest first</span>
+            </div>
+            <div id="notificationList" class="list-stack"></div>
+          </section>
+          </section>
+
+          <section class="screen" data-screen="profile" id="screenProfile">
+          <header class="page-header profile-header" id="profileHeader">
+            <div class="profile-card">
+              <div class="avatar" id="profileAvatar">TG</div>
+              <div>
+                <h1 id="profileName">My</h1>
+                <p id="profileSubtitle">Manage saved places, budgets, and account status.</p>
+              </div>
+            </div>
+          </header>
+
+          <section class="content-section" id="profileAuthSection">
+            <div class="section-head">
+              <h2 id="accountLoginTitle">Account Login</h2>
+              <span class="section-note" id="authStatusLabel">Logged out</span>
+            </div>
+            <div id="authPanel" class="auth-shell"></div>
+          </section>
+
+          <section class="content-section" id="profileSavedSection">
+            <div class="section-head">
+              <h2 id="savedSpotsTitle">Saved Places</h2>
+              <span class="section-note" id="savedSpotsNote">Attraction Bookmarking</span>
+            </div>
+            <div id="bookmarkList" class="list-stack"></div>
+          </section>
+
+          <section class="content-section" id="profileBudgetSection">
+            <div class="section-head">
+              <h2 id="budgetTitle">Budget Calculator</h2>
+              <span class="section-note" id="budgetTotalLabel">¥0</span>
+            </div>
+            <form id="budgetForm" class="stack-form">
+              <div class="field-pair">
+                <label>
+                  <span id="travelersLabel">Travelers</span>
+                  <input id="travelers" type="number" min="1" value="2">
+                </label>
+                <label>
+                  <span id="tripDaysLabel">Days</span>
+                  <input id="tripDays" type="number" min="1" value="4">
+                </label>
+              </div>
+              <div class="field-pair">
+                <label>
+                  <span id="transportLabel">Transport</span>
+                  <input id="transportCost" type="number" min="0" value="1800">
+                </label>
+                <label>
+                  <span id="hotelLabel">Hotel / Night</span>
+                  <input id="hotelPerNight" type="number" min="0" value="680">
+                </label>
+              </div>
+              <div class="field-pair">
+                <label>
+                  <span id="foodLabel">Food / Day</span>
+                  <input id="foodPerDay" type="number" min="0" value="320">
+                </label>
+                <label>
+                  <span id="activityCostLabel">Activities</span>
+                  <input id="activityCost" type="number" min="0" value="1200">
+                </label>
+              </div>
+              <label>
+                <span id="miscLabel">Other Costs</span>
+                <input id="miscCost" type="number" min="0" value="500">
+              </label>
+            </form>
+
+            <div class="budget-panel">
+              <article class="budget-highlight">
+                <span id="budgetTotalTitle">Estimated Total</span>
+                <strong id="budgetTotal">¥0</strong>
+              </article>
+              <article class="budget-highlight alt">
+                <span id="budgetPerPersonTitle">Per Person</span>
+                <strong id="budgetPerPerson">¥0</strong>
+              </article>
+              <div id="budgetBreakdown" class="breakdown-list"></div>
+            </div>
+          </section>
+          </section>
+
+          <section class="screen" data-screen="agent" id="screenAgent">
+          <header class="page-header" id="agentHeader">
+            <div>
+              <h1 id="agentPageTitle">AI Agent</h1>
+              <p id="agentPageSubtitle">Review your trip, budget, and reminders to offer smarter travel suggestions.</p>
+            </div>
+          </header>
+
+          <section class="content-section" id="agentHeroSection">
+            <div class="agent-hero">
+              <div class="agent-badge">AI</div>
+              <div>
+                <h2 id="agentTitle">Reading your travel plan</h2>
+                <p id="agentSubtitle">Suggestions will be generated from your current data.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="content-section" id="agentSummarySection">
+            <div class="section-head">
+              <h2 id="agentRecognitionTitle">Trip Recognition</h2>
+              <span class="section-note" id="agentConfidence">Analyzed</span>
+            </div>
+            <div id="agentSummary" class="agent-summary"></div>
+          </section>
+
+          <section class="content-section" id="agentSuggestionsSection">
+            <div class="section-head">
+              <h2 id="agentSuggestionsTitle">AI Suggestions</h2>
+              <span class="section-note" id="agentSuggestionsNote">Updates from current trip data</span>
+            </div>
+            <div id="agentInsightList" class="list-stack"></div>
+          </section>
+
+          <section class="content-section" id="agentActionsSection">
+            <div class="section-head">
+              <h2 id="agentActionsTitle">Quick Actions</h2>
+              <span class="section-note" id="agentActionsNote">One-tap shortcuts</span>
+            </div>
+            <div class="button-row">
+              <button class="primary-button" id="agentPlanButton" type="button" data-agent-action="plan">Add More Plans</button>
+              <button class="ghost-button" id="agentNotifyButton" type="button" data-agent-action="notify">Generate Departure Reminder</button>
+            </div>
+          </section>
+
+          <section class="content-section" id="agentChatSection">
+            <div class="section-head">
+              <h2 id="agentChatTitle">AI Chat</h2>
+              <span class="section-note" id="agentChatNote">Ask follow-up questions</span>
+            </div>
+            <div class="agent-chat-shell">
+              <div id="agentChatMessages" class="agent-chat-messages"></div>
+              <form id="agentChatForm" class="agent-chat-form">
+                <label class="chat-input-wrap" for="agentChatInput">
+                  <input id="agentChatInput" type="text" placeholder="e.g. Is this itinerary too packed?" required>
+                </label>
+                <button class="primary-button" id="agentChatSendButton" type="submit">Send</button>
+              </form>
+            </div>
+          </section>
+          </section>
+        </main>
+
+        <nav class="tab-bar" aria-label="Bottom Navigation" id="tabBar">
+          <button class="tab-item is-active" data-tab="home" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path>
+            </svg>
+            <span id="tabHome">Home</span>
+          </button>
+          <button class="tab-item" data-tab="trips" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h16M7 3v6m10-6v6M5 10h14v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"></path>
+            </svg>
+            <span id="tabTrips">Trips</span>
+          </button>
+          <button class="tab-item" data-tab="notifications" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 8a6 6 0 0 1 12 0v5l2 3H4l2-3zm4 11h4"></path>
+            </svg>
+            <span id="tabNotifications">Alerts</span>
+          </button>
+          <button class="tab-item" data-tab="agent" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8zM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9zM5 14l.9 2.1L8 17l-2.1.9L5 20l-.9-2.1L2 17l2.1-.9z"></path>
+            </svg>
+            <span>AI</span>
+          </button>
+          <button class="tab-item" data-tab="profile" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 12a4 4 0 1 0-4-4a4 4 0 0 0 4 4Zm-7 9a7 7 0 0 1 14 0"></path>
+            </svg>
+            <span id="tabProfile">My</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <aside class="info-rail info-rail-right" id="infoRailRight" aria-label="Feature details"></aside>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>
